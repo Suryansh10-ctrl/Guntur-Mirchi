@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 72" fill="none">
+  <title>Guntur Mirchi — Primary Horizontal Logo (Dark Background)</title>
+  <g transform="translate(8,8)">
+    <path d="M28 2L54 28L28 54L2 28L28 2Z" stroke="#F5F0E7" stroke-width="1.4"/>
+    <path d="M28 11C21.5 17 20.5 31 28 43C35.5 31 34.5 17 28 11Z" stroke="#C8895E" stroke-width="1.4"/>
+    <path d="M28 14.5C25.2 21.5 25.1 31.8 28 39.8C30.9 31.8 30.8 21.5 28 14.5Z" fill="#C8895E" fill-opacity="0.92"/>
+    <line x1="28" y1="2" x2="28" y2="11" stroke="#F5F0E7" stroke-width="1.3"/>
+    <line x1="2" y1="28" x2="14" y2="28" stroke="#B8AA99" stroke-width="1"/>
+    <line x1="42" y1="28" x2="54" y2="28" stroke="#B8AA99" stroke-width="1"/>
+  </g>
+  <text x="80" y="34" fill="#F5F0E7" font-family="Georgia, 'Times New Roman', serif" font-size="25" letter-spacing="3.5">GUNTUR MIRCHI</text>
+  <line x1="80" y1="43" x2="342" y2="43" stroke="#A66B46" stroke-width="0.75"/>
+  <text x="80" y="56" fill="#B8AA99" font-family="'Helvetica Neue', Arial, sans-serif" font-size="8.5" letter-spacing="3.2">SPICE &amp; COMMODITY TRADING HOUSE</text>
+</svg>

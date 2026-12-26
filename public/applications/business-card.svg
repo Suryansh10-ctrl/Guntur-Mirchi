@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 260" fill="none">
+  <title>Guntur Mirchi — Sample Business Card (Front &amp; Back)</title>
+  <!-- Front (Dark Obsidian) -->
+  <rect x="20" y="25" width="315" height="190" fill="#141211" stroke="#3B332F" stroke-width="1"/>
+  <rect x="34" y="39" width="287" height="162" stroke="#A66B46" stroke-width="0.6" stroke-opacity="0.5"/>
+  <g transform="translate(150,62)">
+    <path d="M27 2L52 27L27 52L2 27L27 2Z" stroke="#F5F0E7" stroke-width="1.3"/>
+    <path d="M27 11C21 17 20 30 27 42C34 30 33 17 27 11Z" stroke="#C8895E" stroke-width="1.3"/>
+    <path d="M27 14C24.5 21 24.4 30.8 27 38.5C29.6 30.8 29.5 21 27 14Z" fill="#761E27"/>
+    <line x1="27" y1="2" x2="27" y2="11" stroke="#F5F0E7" stroke-width="1.2"/>
+  </g>
+  <text x="177" y="142" text-anchor="middle" fill="#F5F0E7" font-family="Georgia, serif" font-size="18" letter-spacing="3">GUNTUR MIRCHI</text>
+  <text x="177" y="160" text-anchor="middle" fill="#B8AA99" font-family="Arial, sans-serif" font-size="7.5" letter-spacing="2.8">SPICE &amp; COMMODITY TRADING HOUSE</text>
+  <text x="177" y="188" text-anchor="middle" fill="#C8895E" font-family="Arial, sans-serif" font-size="8" letter-spacing="1.8">GUNTUR · ANDHRA PRADESH · INDIA</text>
+
+  <!-- Back (Warm Ivory) -->
+  <rect x="365" y="25" width="315" height="190" fill="#F5F0E7" stroke="#B8AA99" stroke-width="1"/>
+  <rect x="365" y="25" width="6" height="190" fill="#761E27"/>
+  <text x="392" y="66" fill="#191716" font-family="Georgia, serif" font-size="16">[Name Placeholder]</text>
+  <text x="392" y="83" fill="#8A5232" font-family="Arial, sans-serif" font-size="8" letter-spacing="2">DIRECTOR · COMMODITY TRADE</text>
+  <line x1="392" y1="98" x2="652" y2="98" stroke="#B8AA99" stroke-width="0.75"/>
+  <text x="392" y="122" fill="#5C524A" font-family="Arial, sans-serif" font-size="9">Tel: [TO CONFIRM: Official Phone]</text>
+  <text x="392" y="139" fill="#5C524A" font-family="Arial, sans-serif" font-size="9">Email: [TO CONFIRM: Official Email]</text>
+  <text x="392" y="156" fill="#5C524A" font-family="Arial, sans-serif" font-size="9">Web: gunturmirchi.in</text>
+  <text x="392" y="182" fill="#5C524A" font-family="Arial, sans-serif" font-size="8">[TO CONFIRM: Registered Patnam Bazaar Address]</text>
+  <text x="392" y="195" fill="#5C524A" font-family="Arial, sans-serif" font-size="8">Guntur, Andhra Pradesh 522003, India</text>
+
+  <text x="177" y="238" text-anchor="middle" fill="#6B6259" font-family="Arial, sans-serif" font-size="10">Front — Obsidian Stock (#141211) with Copper Foil</text>
+  <text x="522" y="238" text-anchor="middle" fill="#6B6259" font-family="Arial, sans-serif" font-size="10">Back — Uncoated Ivory Stock (#F5F0E7) · Chilli Spine</text>
+</svg>

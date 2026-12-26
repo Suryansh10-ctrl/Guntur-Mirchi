@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Palette — Global Spice Exchange (Direction B) + Ivory Data Planes (Direction A) */
+  --color-obsidian: #141211;
+  --color-dark: #191716;
+  --color-charcoal: #221e1d;
+  --color-charcoal-border: #3b332f;
+  --color-ivory: #f5f0e7;
+  --color-ivory-surface: #ece5d8;
+  --color-ivory-border: #d5cbb9;
+  --color-chilli: #761e27;
+  --color-chilli-hover: #8b2430;
+  --color-burgundy: #42171d;
+  --color-copper: #a66b46;
+  --color-copper-light: #c8895e; /* 6.40:1 AA on #141211 */
+  --color-copper-dark: #8a5232;  /* 5.55:1 AA on #F5F0E7 */
+  --color-neutral-warm: #b8aa99; /* 8.23:1 AAA on #141211 */
+  --color-muted-umber: #5c524a;  /* 6.70:1 AA on #F5F0E7 */
+  --color-signal-up-dark: #5e9e72;   /* 5.88:1 AA on #141211 */
+  --color-signal-up-light: #2e6b46;  /* 5.59:1 AA on #F5F0E7 */
+  --color-signal-down-dark: #d06060; /* 4.91:1 AA on #141211 */
+  --color-signal-down-light: #96272f;/* high contrast on #F5F0E7 */
+
+  /* Typography */
+  --font-serif: var(--font-instrument-serif), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Spacing & radii — sharp editorial geometry */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+}
+
+:root {
+  --surface-dark: #141211;
+  --surface-dark-elevated: #221e1d;
+  --surface-ivory: #f5f0e7;
+  --surface-ivory-elevated: #ece5d8;
+  --border-dark: #3b332f;
+  --border-ivory: #d5cbb9;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  background-color: #141211;
+  color: #f5f0e7;
+}
+
+body {
+  overflow-x: hidden;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid #c8895e;
+  outline-offset: 2px;
+}
+
+.surface-ivory :focus-visible {
+  outline-color: #761e27;
+}
+
+.rule-dark {
+  border-color: #3b332f;
+}
+
+.rule-ivory {
+  border-color: #d5cbb9;
+}
+
+::selection {
+  background-color: #761e27;
+  color: #f5f0e7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: #761e27;
+  color: #f5f0e7;
+  padding: 0.75rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.skip-link:focus {
+  left: 0.75rem;
+  top: 0.75rem;
+}
+
+.font-display {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}

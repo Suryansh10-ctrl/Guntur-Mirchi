@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 520" fill="none">
+  <title>Guntur Mirchi — Sample Bulk Export Packaging Label</title>
+  <rect x="20" y="20" width="380" height="480" fill="#F5F0E7" stroke="#191716" stroke-width="1.5"/>
+  <rect x="20" y="20" width="380" height="92" fill="#141211"/>
+  <g transform="translate(42,38)">
+    <path d="M26 2L50 26L26 50L2 26L26 2Z" stroke="#F5F0E7" stroke-width="1.3"/>
+    <path d="M26 11C20.5 17 19.5 29 26 40C32.5 29 31.5 17 26 11Z" stroke="#C8895E" stroke-width="1.3"/>
+    <path d="M26 14C23.5 20 23.5 29.5 26 37C28.5 29.5 28.5 20 26 14Z" fill="#761E27"/>
+    <line x1="26" y1="2" x2="26" y2="11" stroke="#F5F0E7" stroke-width="1.1"/>
+  </g>
+  <text x="108" y="64" fill="#F5F0E7" font-family="Georgia, serif" font-size="22" letter-spacing="3">GUNTUR MIRCHI</text>
+  <text x="108" y="84" fill="#C8895E" font-family="Arial, sans-serif" font-size="8" letter-spacing="2.4">BULK COMMODITY LOT TAG</text>
+
+  <rect x="42" y="132" width="336" height="58" fill="#761E27"/>
+  <text x="58" y="156" fill="#F5F0E7" font-family="Arial, sans-serif" font-size="8" letter-spacing="2">VARIETY / GRADE</text>
+  <text x="58" y="178" fill="#F5F0E7" font-family="Georgia, serif" font-size="18">[Variety Name · Grade]</text>
+
+  <line x1="42" y1="214" x2="378" y2="214" stroke="#191716" stroke-width="0.9"/>
+  <text x="42" y="236" fill="#8A5232" font-family="Arial, sans-serif" font-size="7.5" letter-spacing="1.6">LOT NUMBER</text>
+  <text x="42" y="256" fill="#191716" font-family="monospace" font-size="13">GM-YYYY-0000</text>
+  <line x1="215" y1="214" x2="215" y2="334" stroke="#B8AA99" stroke-width="0.8"/>
+  <text x="232" y="236" fill="#8A5232" font-family="Arial, sans-serif" font-size="7.5" letter-spacing="1.6">NET WEIGHT</text>
+  <text x="232" y="256" fill="#191716" font-family="monospace" font-size="13">[__ KG / BAG]</text>
+
+  <line x1="42" y1="274" x2="378" y2="274" stroke="#B8AA99" stroke-width="0.8"/>
+  <text x="42" y="296" fill="#8A5232" font-family="Arial, sans-serif" font-size="7.5" letter-spacing="1.6">STEM / FORM</text>
+  <text x="42" y="316" fill="#191716" font-family="Arial, sans-serif" font-size="11">[With Stem / Stemless]</text>
+  <text x="232" y="296" fill="#8A5232" font-family="Arial, sans-serif" font-size="7.5" letter-spacing="1.6">PACKED DATE</text>
+  <text x="232" y="316" fill="#191716" font-family="monospace" font-size="11">[DD-MM-YYYY]</text>
+
+  <line x1="42" y1="334" x2="378" y2="334" stroke="#191716" stroke-width="0.9"/>
+  <text x="42" y="356" fill="#8A5232" font-family="Arial, sans-serif" font-size="7.5" letter-spacing="1.6">LAB PARAMETERS (ATTACH COA)</text>
+  <text x="42" y="378" fill="#5C524A" font-family="Arial, sans-serif" font-size="10">Moisture: [__%]   ·   SHU: [Verified Only]   ·   ASTA: [Verified Only]</text>
+  <text x="42" y="398" fill="#5C524A" font-family="Arial, sans-serif" font-size="10">Crop Year: [YYYY]   ·   Origin: Guntur, Andhra Pradesh, India</text>
+
+  <rect x="42" y="422" width="336" height="52" fill="#EAE2D4" stroke="#B8AA99" stroke-width="0.7"/>
+  <text x="56" y="444" fill="#191716" font-family="Arial, sans-serif" font-size="8" font-weight="bold">STORE IN A COOL, DRY PLACE · AVOID DIRECT SUNLIGHT</text>
+  <text x="56" y="462" fill="#5C524A" font-family="Arial, sans-serif" font-size="7.5">[TO CONFIRM: Legal Entity, FSSAI / Spices Board / Export Marks]</text>
+</svg>

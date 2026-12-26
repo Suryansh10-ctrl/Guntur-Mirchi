@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 540" fill="none">
+  <title>Guntur Mirchi — Sample Social Post (1:1 Market Dispatch Template)</title>
+  <rect width="540" height="540" fill="#141211"/>
+  <rect x="28" y="28" width="484" height="484" stroke="#3B332F" stroke-width="1"/>
+  <rect x="28" y="28" width="484" height="4" fill="#761E27"/>
+
+  <text x="56" y="74" fill="#C8895E" font-family="Arial, sans-serif" font-size="10" letter-spacing="3">GUNTUR MIRCHI YARD · MARKET DISPATCH</text>
+  <text x="56" y="138" fill="#F5F0E7" font-family="Georgia, serif" font-size="44">Daily Market</text>
+  <text x="56" y="186" fill="#F5F0E7" font-family="Georgia, serif" font-size="44">Rate Summary</text>
+  <line x1="56" y1="212" x2="210" y2="212" stroke="#A66B46" stroke-width="1.2"/>
+
+  <!-- Template Data Block (No Fake Prices) -->
+  <rect x="56" y="242" width="428" height="172" fill="#221E1D" stroke="#3B332F" stroke-width="1"/>
+  <text x="78" y="274" fill="#B8AA99" font-family="Arial, sans-serif" font-size="9" letter-spacing="2">VARIETY</text>
+  <text x="275" y="274" fill="#B8AA99" font-family="Arial, sans-serif" font-size="9" letter-spacing="2">MIN – MAX (₹/QUINTAL)</text>
+  <line x1="78" y1="286" x2="462" y2="286" stroke="#3B332F" stroke-width="0.8"/>
+
+  <text x="78" y="316" fill="#F5F0E7" font-family="Arial, sans-serif" font-size="13">Teja (S17)</text>
+  <text x="275" y="316" fill="#C8895E" font-family="monospace" font-size="13">[₹ ——  –  ₹ ——]</text>
+  <line x1="78" y1="330" x2="462" y2="330" stroke="#2F2926" stroke-width="0.8"/>
+
+  <text x="78" y="358" fill="#F5F0E7" font-family="Arial, sans-serif" font-size="13">Sannam 334</text>
+  <text x="275" y="358" fill="#C8895E" font-family="monospace" font-size="13">[₹ ——  –  ₹ ——]</text>
+  <line x1="78" y1="372" x2="462" y2="372" stroke="#2F2926" stroke-width="0.8"/>
+
+  <text x="78" y="398" fill="#F5F0E7" font-family="Arial, sans-serif" font-size="13">Byadgi · 341 · DD</text>
+  <text x="275" y="398" fill="#C8895E" font-family="monospace" font-size="13">[₹ ——  –  ₹ ——]</text>
+
+  <!-- Footer -->
+  <g transform="translate(56,442)">
+    <path d="M18 2L34 18L18 34L2 18L18 2Z" stroke="#F5F0E7" stroke-width="1.2"/>
+    <path d="M18 8C14 12 13.5 20 18 28C22.5 20 22 12 18 8Z" stroke="#C8895E" stroke-width="1.2"/>
+    <path d="M18 10.5C16.2 15 16.2 21 18 25.5C19.8 21 19.8 15 18 10.5Z" fill="#761E27"/>
+    <text x="48" y="21" fill="#F5F0E7" font-family="Georgia, serif" font-size="14" letter-spacing="2.5">GUNTUR MIRCHI</text>
+    <text x="48" y="34" fill="#B8AA99" font-family="Arial, sans-serif" font-size="8" letter-spacing="1.6">GUNTURMIRCHI.IN · [DD MMM YYYY · HH:MM IST]</text>
+  </g>
+</svg>
