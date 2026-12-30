@@ -1,52 +1,29 @@
 import type { MetadataRoute } from 'next';
-import { getSiteUrl } from '@/lib/utils';
-import {
-  getPublishedArticles,
-  getPublishedVarieties,
-} from '@/lib/services/data-service';
+import { articles } from '@/lib/articles';
+import { policies } from '@/lib/policies';
+import { priceBook } from '@/lib/prices/source';
+import { site } from '@/lib/site';
+import { varieties } from '@/lib/varieties';
 
+export const revalidate = 3600;
+
+/** Every page a buyer can find in a search. Dates are given only where they are real. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = getSiteUrl();
-  const staticRoutes = [
-    '',
-    '/about',
-    '/market-prices',
-    '/market-updates',
-    '/varieties',
-    '/quality-specifications',
-    '/products',
-    '/global-trade',
-    '/insights',
-    '/contact',
-    '/enquiry',
-    '/privacy-policy',
-    '/terms',
-  ];
-
-  const [varieties, articles] = await Promise.all([
-    getPublishedVarieties(),
-    getPublishedArticles({ limit: 100 }),
-  ]);
-
-  const now = new Date();
+  const { days } = await priceBook();
+  const latest = days.at(-1)?.marketDate;
+  const page = (path: string, lastModified?: string) => ({
+    url: `${site.url}${path}`,
+    ...(lastModified ? { lastModified } : {}),
+  });
   return [
-    ...staticRoutes.map((route) => ({
-      url: `${baseUrl}${route}`,
-      lastModified: now,
-      changeFrequency: route === '/market-prices' ? ('daily' as const) : ('weekly' as const),
-      priority: route === '' ? 1 : route === '/market-prices' ? 0.95 : 0.8,
-    })),
-    ...varieties.map((v) => ({
-      url: `${baseUrl}/varieties/${v.slug}`,
-      lastModified: v.updatedAt ? new Date(v.updatedAt) : now,
-      changeFrequency: 'weekly' as const,
-      priority: 0.8,
-    })),
-    ...articles.map((a) => ({
-      url: `${baseUrl}/insights/${a.slug}`,
-      lastModified: a.publishedAt ? new Date(a.publishedAt) : now,
-      changeFrequency: 'monthly' as const,
-      priority: 0.7,
-    })),
+    page('', latest),
+    page('/prices', latest),
+    page('/varieties'),
+    ...varieties.map((v) => page(`/varieties/${v.id}`, latest)),
+    ...['/quality', '/products', '/export', '/about', '/enquiry', '/contact'].map((path) => page(path)),
+    page('/insights', latest),
+    ...articles.map((a) => page(`/insights/${a.slug}`, a.published)),
+    ...policies.map((p) => page(`/${p.slug}`)),
+    ...[...days].reverse().map((d) => page(`/prices/${d.marketDate}`, d.marketDate)),
   ];
 }

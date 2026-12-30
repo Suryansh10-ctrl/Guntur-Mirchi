@@ -1,40 +1,29 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import { BrandSymbol } from '@/components/brand/Logo';
+import { SiteFooter } from '@/components/site/footer';
+import { SiteHeader } from '@/components/site/header';
+
+export const metadata: Metadata = { title: 'Page not found' };
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen bg-obsidian text-ivory flex flex-col items-center justify-center px-6 py-20 text-center">
-      <BrandSymbol variant="light-on-dark" size={56} className="mb-8" />
-      <p className="text-xs uppercase tracking-[0.24em] text-copper-light mb-3">
-        Error 404 · Route Not Found
-      </p>
-      <h1 className="font-display text-4xl sm:text-6xl leading-[1.06] mb-4">
-        This ledger page does not exist.
-      </h1>
-      <p className="text-sm text-neutral-warm max-w-md leading-relaxed mb-8">
-        The link may have moved or been retired. Return to the main site, inspect daily
-        market prices, or open a business enquiry.
-      </p>
-      <div className="flex flex-wrap justify-center gap-3">
-        <Link
-          href="/"
-          className="bg-chilli hover:bg-chilli-hover text-ivory px-5 py-3 text-xs uppercase tracking-[0.14em] transition-colors"
-        >
-          Return Home
-        </Link>
-        <Link
-          href="/market-prices"
-          className="border border-charcoal-border hover:border-copper-light text-ivory px-5 py-3 text-xs uppercase tracking-[0.14em] transition-colors"
-        >
-          Market Prices
-        </Link>
-        <Link
-          href="/enquiry"
-          className="border border-charcoal-border hover:border-copper-light text-ivory px-5 py-3 text-xs uppercase tracking-[0.14em] transition-colors"
-        >
-          Business Enquiry
-        </Link>
-      </div>
-    </div>
+    <>
+      <SiteHeader />
+      <main id="main" className="bg-chilli text-husk">
+        <div className="wrap flex min-h-[70vh] flex-col justify-end pt-24 pb-14 md:pb-24">
+          <h1 className="type-hero">There is nothing at this address.</h1>
+          <p className="mt-6 max-w-[48ch] type-lead">The page may have moved when the site was rebuilt.</p>
+          <p className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <Link href="/prices" className="btn bg-husk text-soil">
+              See the latest rates
+            </Link>
+            <Link href="/" className="inline-flex min-h-11 items-center link">
+              Go to the homepage
+            </Link>
+          </p>
+        </div>
+      </main>
+      <SiteFooter />
+    </>
   );
 }

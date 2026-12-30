@@ -1,0 +1,83 @@
+/* Direction C. One pod, cut open, larger than the screen. */
+.dark {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 640px;
+  overflow: hidden;
+  background: var(--color-soil);
+  color: var(--color-husk);
+}
+.art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.tall {
+  display: none;
+}
+.head {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 84px;
+  padding-inline: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.words {
+  position: absolute;
+  left: 40px;
+  bottom: 44px;
+  width: min(44vw, 640px);
+}
+.words h1 {
+  font-stretch: 125%;
+  font-weight: 250;
+  font-size: clamp(2.25rem, 4.5vw, 4.5rem);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+.slot {
+  position: absolute;
+  right: 40px;
+  bottom: 24px;
+  padding: 6px 10px;
+  background: var(--color-husk);
+  color: var(--color-soil);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+.callout {
+  font-family: var(--font-sans);
+  font-stretch: 110%;
+}
+
+@media (max-width: 767px) {
+  .wide {
+    display: none;
+  }
+  .tall {
+    display: block;
+    height: calc(100% - 345px);
+  }
+  .head {
+    height: 64px;
+    padding-inline: 18px;
+  }
+  .words {
+    left: 18px;
+    right: 18px;
+    bottom: 26px;
+    width: auto;
+  }
+  .words h1 {
+    font-size: 2.125rem;
+  }
+  .slot {
+    right: 0;
+    top: 64px;
+    bottom: auto;
+  }
+}

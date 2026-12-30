@@ -1,0 +1,418 @@
+/*
+ * The hero. One photograph covers the screen. As --p runs from 0 to 1, each of
+ * the five plots grows an ivory edge, so paths open through the picture, and
+ * takes on the colour of its variety. The photograph itself never moves.
+ */
+.runway {
+  height: 260vh;
+}
+.runway[data-still] {
+  height: 100vh;
+}
+
+.stage {
+  --p: 0;
+  /* Header and its button change colour as the ivory path reaches them. */
+  --swap: clamp(0%, (var(--p) - 0.14) * 800%, 100%);
+  --head: 76px;
+  --top: var(--head);
+  --bar: 116px;
+  --gap: 24px;
+  --main: 44px;
+  --pad: 28px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  min-height: 620px;
+  overflow: hidden;
+  background: var(--color-husk);
+  color: var(--color-soil);
+}
+
+.head {
+  position: absolute;
+  z-index: 3;
+  inset: 0 0 auto;
+  color: color-mix(in srgb, var(--color-soil) var(--swap), var(--color-husk));
+}
+.quote {
+  background: color-mix(in srgb, var(--color-chilli) var(--swap), var(--color-husk));
+  color: color-mix(in srgb, var(--color-husk) var(--swap), var(--color-soil));
+}
+/* Both lie on the ivory edges of the plots, so they sit above them. */
+.bar {
+  opacity: calc((var(--p) - 0.3) * 7);
+  z-index: 2;
+}
+.stage[data-phase='open'] .bar {
+  pointer-events: none;
+}
+.datePath {
+  opacity: calc((var(--p) - 0.5) * 4);
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  left: calc(50% + var(--gap) / 2 + var(--pad));
+  right: var(--gutter);
+  top: calc(52% - var(--main) / 2);
+  height: var(--main);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.bar {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--bar);
+  padding-inline: var(--gutter);
+  display: flex;
+  align-items: center;
+}
+
+/* The plots */
+.field {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  color: var(--color-husk);
+}
+.plot {
+  --t: 0px;
+  --r: 0px;
+  --b: 0px;
+  --l: 0px;
+  /* The outer edges open first, so the header and enquiry bar are never cut through. */
+  --edge: min(1, var(--p) * 2.4);
+  /* Strong enough for the text to be read, with the picture still there underneath. */
+  --tint: min(84%, var(--p) * 100%);
+  position: absolute;
+  border: solid var(--color-husk);
+  border-width: calc(var(--edge) * var(--t)) calc(var(--p) * var(--r)) calc(var(--edge) * var(--b))
+    calc(var(--p) * var(--l));
+  background: color-mix(in srgb, var(--tone) var(--tint), transparent) padding-box;
+  /* Closes the hairline between two edges on screens where they fall between pixels. */
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-husk) min(100%, var(--p) * 3000%), transparent);
+}
+.stage[data-phase='split'] .plot {
+  pointer-events: auto;
+}
+.link {
+  position: absolute;
+  inset: 0;
+  color: inherit;
+}
+.link:focus-visible {
+  outline: 0;
+}
+.link:focus-visible .name,
+.link:hover .name {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.12em;
+}
+.link:focus-visible .label {
+  outline: 3px solid currentColor;
+  outline-offset: 6px;
+}
+.label {
+  position: absolute;
+  /* Measured from inside the growing edge, so the label stands still while it appears. */
+  left: calc((1 - var(--p)) * var(--l) + var(--inset, var(--pad)));
+  right: calc((1 - var(--p)) * var(--r) + 16px);
+  bottom: calc((1 - var(--edge)) * var(--b) + var(--pad) - 4px);
+  opacity: calc((var(--p) - 0.55) * 4);
+}
+
+.teja {
+  --inset: var(--gutter);
+  inset: 0 66% 0 0;
+  --tone: var(--color-tone-teja);
+  --t: var(--top);
+  --r: calc(var(--gap) / 2);
+  --b: var(--bar);
+}
+.v341 {
+  inset: 0 50% 0 34%;
+  --tone: var(--color-tone-341);
+  --t: var(--top);
+  --r: calc(var(--gap) / 2);
+  --b: var(--bar);
+  --l: calc(var(--gap) / 2);
+}
+.byadgi {
+  inset: 0 0 48% 50%;
+  --tone: var(--color-tone-byadgi);
+  --t: var(--top);
+  --b: calc(var(--main) / 2);
+  --l: calc(var(--gap) / 2);
+}
+.v334 {
+  inset: 52% 25% 0 50%;
+  --tone: var(--color-tone-334);
+  --t: calc(var(--main) / 2);
+  --r: calc(var(--gap) / 2);
+  --b: var(--bar);
+  --l: calc(var(--gap) / 2);
+}
+.devanur {
+  inset: 52% 0 0 75%;
+  --tone: var(--color-tone-devanur);
+  --t: calc(var(--main) / 2);
+  --b: var(--bar);
+  --l: calc(var(--gap) / 2);
+}
+
+.name {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 2.5rem;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+}
+.teja .name {
+  font-size: 4.5rem;
+}
+.byadgi .name {
+  font-size: 3.5rem;
+}
+.price {
+  margin-top: 14px;
+  font-size: 1.75rem;
+  line-height: 1.1;
+  font-weight: 500;
+  font-stretch: 80%;
+  font-variant-numeric: tabular-nums;
+}
+.teja .price {
+  font-size: 2.5rem;
+}
+.price span {
+  white-space: nowrap;
+}
+.since {
+  margin-top: 8px;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+/* The opening headline */
+.opening {
+  position: absolute;
+  z-index: 2;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: 48px;
+  color: var(--color-husk);
+  opacity: calc(1 - var(--p) * 3.4);
+}
+.stage[data-phase='split'] .opening {
+  pointer-events: none;
+}
+.photo {
+  position: absolute;
+  inset: 0;
+  background: var(--color-chilli);
+}
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.credit {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  top: var(--head);
+  opacity: calc(1 - var(--p) * 5);
+}
+
+@media (max-width: 1100px) {
+  .teja .name {
+    font-size: 3.25rem;
+  }
+  .byadgi .name,
+  .name {
+    font-size: 2.25rem;
+  }
+  .teja .price {
+    font-size: 2rem;
+  }
+}
+
+/* Tablet has its own field: two wide rows with Byadgi running the full width between them. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .datePath {
+    left: var(--pad);
+    top: calc(44% - var(--main) / 2);
+  }
+  .teja {
+    inset: 0 40% 56% 0;
+    --b: calc(var(--main) / 2);
+  }
+  .v341 {
+    inset: 0 0 56% 60%;
+    --r: 0px;
+    --b: calc(var(--main) / 2);
+  }
+  .byadgi {
+    inset: 44% 0 28% 0;
+    --t: calc(var(--main) / 2);
+    --b: calc(var(--gap) / 2);
+    --l: 0px;
+  }
+  .v334 {
+    inset: 72% 46% 0 0;
+    --t: calc(var(--gap) / 2);
+    --l: 0px;
+  }
+  .devanur {
+    inset: 72% 0 0 54%;
+    --t: calc(var(--gap) / 2);
+  }
+}
+
+@media (max-width: 767px) {
+  .stage {
+    --y1: 38%;
+    --y2: 65%;
+    --head: 64px;
+    --bar: 84px;
+    --gap: 12px;
+    --main: 40px;
+    --pad: 16px;
+  }
+  .datePath {
+    left: var(--pad);
+    top: calc(var(--y2) - var(--main) / 2);
+  }
+  .teja {
+    inset: 0 0 calc(100% - var(--y1)) 0;
+    --r: 0px;
+    --b: calc(var(--gap) / 2);
+  }
+  .v341 {
+    inset: var(--y1) 56% calc(100% - var(--y2)) 0;
+    --t: calc(var(--gap) / 2);
+    --r: calc(var(--gap) / 2);
+    --b: calc(var(--main) / 2);
+    --l: 0px;
+  }
+  .byadgi {
+    inset: var(--y1) 0 calc(100% - var(--y2)) 44%;
+    --t: calc(var(--gap) / 2);
+    --b: calc(var(--main) / 2);
+    --l: calc(var(--gap) / 2);
+  }
+  .v334 {
+    inset: var(--y2) 44% 0 0;
+    --t: calc(var(--main) / 2);
+    --r: calc(var(--gap) / 2);
+    --b: var(--bar);
+    --l: 0px;
+  }
+  .devanur {
+    inset: var(--y2) 0 0 56%;
+    --t: calc(var(--main) / 2);
+    --b: var(--bar);
+    --l: calc(var(--gap) / 2);
+  }
+  .label {
+    bottom: calc((1 - var(--edge)) * var(--b) + 14px);
+    right: calc((1 - var(--p)) * var(--r) + 8px);
+  }
+  .name,
+  .byadgi .name {
+    font-size: 1.75rem;
+  }
+  .teja .name {
+    font-size: 3rem;
+  }
+  .price {
+    margin-top: 8px;
+    font-size: 1.75rem;
+    line-height: 1.05;
+  }
+  .teja .price {
+    font-size: 2.25rem;
+  }
+  .since {
+    margin-top: 6px;
+  }
+  .opening {
+    bottom: 28px;
+  }
+}
+
+/* Short phones: drop the second line and share the height out again. */
+@media (max-width: 767px) and (max-height: 760px) {
+  .stage {
+    --y1: 34%;
+    --y2: 62%;
+    --bar: 72px;
+    --main: 32px;
+  }
+  .since {
+    display: none;
+  }
+  .name,
+  .byadgi .name {
+    font-size: 1.5rem;
+  }
+  .price {
+    margin-top: 6px;
+  }
+}
+
+/* Reduced motion, or no script: the headline sits in its own field, then the plots, already parted. */
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .runway:not([data-still]) {
+    height: auto;
+  }
+  .runway:not([data-still]) .stage {
+    --p: 1 !important;
+    --swap: 0%;
+    --top: 0px;
+    --lead: min(78vh, 700px);
+    position: relative;
+    margin-top: var(--lead);
+    overflow: visible;
+  }
+  .runway:not([data-still]) .plot,
+  .runway:not([data-still]) .bar {
+    pointer-events: auto;
+  }
+  .runway:not([data-still]) .head {
+    top: calc(-1 * var(--lead));
+  }
+  .runway:not([data-still]) .photo {
+    top: calc(-1 * var(--lead));
+    bottom: calc(100% + var(--gap));
+  }
+  .runway:not([data-still]) .plot {
+    --tint: 100%;
+  }
+  .runway:not([data-still]) .credit {
+    top: calc(-1 * var(--lead) + var(--head));
+    opacity: 1;
+  }
+  .runway:not([data-still]) .opening {
+    z-index: 2;
+    opacity: 1;
+    pointer-events: auto;
+    bottom: calc(100% + var(--gap));
+    left: 0;
+    right: 0;
+    padding: 0 var(--gutter) 48px;
+    height: calc(var(--lead) - var(--gap));
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+}

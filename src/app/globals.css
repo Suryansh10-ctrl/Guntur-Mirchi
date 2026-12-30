@@ -1,120 +1,211 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
-@theme inline {
-  /* Palette — Global Spice Exchange (Direction B) + Ivory Data Planes (Direction A) */
-  --color-obsidian: #141211;
-  --color-dark: #191716;
-  --color-charcoal: #221e1d;
-  --color-charcoal-border: #3b332f;
-  --color-ivory: #f5f0e7;
-  --color-ivory-surface: #ece5d8;
-  --color-ivory-border: #d5cbb9;
-  --color-chilli: #761e27;
-  --color-chilli-hover: #8b2430;
-  --color-burgundy: #42171d;
-  --color-copper: #a66b46;
-  --color-copper-light: #c8895e; /* 6.40:1 AA on #141211 */
-  --color-copper-dark: #8a5232;  /* 5.55:1 AA on #F5F0E7 */
-  --color-neutral-warm: #b8aa99; /* 8.23:1 AAA on #141211 */
-  --color-muted-umber: #5c524a;  /* 6.70:1 AA on #F5F0E7 */
-  --color-signal-up-dark: #5e9e72;   /* 5.88:1 AA on #141211 */
-  --color-signal-up-light: #2e6b46;  /* 5.59:1 AA on #F5F0E7 */
-  --color-signal-down-dark: #d06060; /* 4.91:1 AA on #141211 */
-  --color-signal-down-light: #96272f;/* high contrast on #F5F0E7 */
+@theme {
+  --color-*: initial;
+  --color-soil: #231c19;
+  --color-oxblood: #43100f;
+  --color-chilli: #8f1d18;
+  --color-husk: #efe8da;
+  --color-paper: #faf7f0;
+  --color-umber: #6b5b4c;
+  --color-jute: #b39a78;
+  --color-copper: #a5623a;
 
-  /* Typography */
-  --font-serif: var(--font-instrument-serif), "Iowan Old Style", Georgia, serif;
-  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --color-tone-334: #a63a22;
+  --color-tone-teja: #97241a;
+  --color-tone-341: #7f1b1a;
+  --color-tone-devanur: #691517;
+  --color-tone-byadgi: #541012;
 
-  /* Spacing & radii — sharp editorial geometry */
-  --radius-none: 0px;
-  --radius-xs: 2px;
+  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-sans: var(--font-anek), 'Noto Sans Telugu', system-ui, sans-serif;
+  --font-slab: var(--font-besley), Rockwell, Georgia, serif;
+
+  --radius-control: 2px;
 }
 
+/* One left edge for the whole site: header, hero, plots and text all start here. */
 :root {
-  --surface-dark: #141211;
-  --surface-dark-elevated: #221e1d;
-  --surface-ivory: #f5f0e7;
-  --surface-ivory-elevated: #ece5d8;
-  --border-dark: #3b332f;
-  --border-ivory: #d5cbb9;
+  --gutter: 1rem;
+}
+@media (min-width: 768px) {
+  :root {
+    --gutter: max(1.75rem, 50vw - 800px + 1.75rem);
+  }
 }
 
 html {
-  scroll-behavior: smooth;
-  overflow-x: hidden;
-  background-color: #141211;
-  color: #f5f0e7;
+  background: var(--color-husk);
+  color: var(--color-soil);
+  font-family: var(--font-sans);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  overflow-x: hidden;
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  font-size: 1.0625rem;
+  line-height: 1.6;
   text-rendering: optimizeLegibility;
 }
 
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
-}
-
-:focus-visible {
-  outline: 2px solid #c8895e;
-  outline-offset: 2px;
-}
-
-.surface-ivory :focus-visible {
-  outline-color: #761e27;
-}
-
-.rule-dark {
-  border-color: #3b332f;
-}
-
-.rule-ivory {
-  border-color: #d5cbb9;
-}
-
-::selection {
-  background-color: #761e27;
-  color: #f5f0e7;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+@media (min-width: 768px) {
+  body {
+    font-size: 1.125rem;
   }
 }
 
-.skip-link {
-  position: absolute;
-  left: -9999px;
-  top: 0;
-  z-index: 100;
-  background: #761e27;
-  color: #f5f0e7;
-  padding: 0.75rem 1.25rem;
-  font-size: 0.875rem;
-  font-weight: 500;
+@layer base {
+  p {
+    text-wrap: pretty;
+  }
 }
 
-.skip-link:focus {
-  left: 0.75rem;
-  top: 0.75rem;
+/* Two tones, so the ring shows on husk, on every red and around a button of either colour. */
+@utility focus-ring {
+  outline: 2px solid var(--color-soil);
+  outline-offset: 0;
+  box-shadow: 0 0 0 5px var(--color-husk);
+}
+/* For a whole plot or a table row, where a ring outside would run off the screen. */
+@utility focus-ring-inside {
+  outline: 3px solid currentColor;
+  outline-offset: -7px;
+  box-shadow: none;
+}
+@layer base {
+  :focus-visible {
+    @apply focus-ring;
+  }
 }
 
-.font-display {
+summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Type scale from the brief. Mobile size at 390px, desktop size at 1440px. */
+@utility type-hero {
   font-family: var(--font-serif);
-  font-weight: 400;
+  font-weight: 300;
+  font-size: clamp(3rem, 7.23vw, 6.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+@utility type-page {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 1.02;
   letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+@utility type-section {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(2rem, 3.34vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+@utility type-name {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(1.5rem, 2.3vw, 2.125rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+@utility type-lead {
+  font-size: clamp(1.25rem, 1.67vw, 1.5rem);
+  line-height: 1.4;
+}
+@utility type-small {
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+/* Telugu needs taller lines, and Newsreader has no Telugu letters. */
+[lang='te'] {
+  --font-serif: var(--font-anek), 'Noto Sans Telugu', sans-serif;
+}
+[lang='te'] :is(h1, h2, h3, .type-name) {
+  line-height: 1.3;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* The printed page is the rate sheet alone, on white. */
+@media print {
+  html {
+    background: #fff;
+    font-size: 12px;
+  }
+  body > header,
+  body > footer {
+    display: none;
+  }
+}
+
+/* Every price, date and table */
+@utility figures {
+  font-variant-numeric: tabular-nums;
+  font-stretch: 80%;
+}
+
+@utility wrap {
+  padding-inline: var(--gutter);
+}
+
+/* 88px on a phone, 160px on a desktop */
+@utility section-y {
+  padding-block: clamp(5.5rem, 11.2vw, 10rem);
+}
+
+/* Anek Telugu sits high in its line box. Trimming to cap height centres button text. */
+@utility btn {
+  display: inline-block;
+  border-radius: var(--radius-control);
+  padding: 1.125rem 1.75rem;
+  font-weight: 500;
+  line-height: 1;
+  text-align: center;
+  text-box: trim-both cap alphabetic;
+  &:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+  }
+}
+
+/* The same trim for text that sits beside an icon or a button */
+@utility cap {
+  display: inline-block;
+  line-height: 1;
+  text-box: trim-both cap alphabetic;
+}
+
+@utility link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* A field on an ivory path: ruled underneath, 48px tall */
+@utility field {
+  width: 100%;
+  min-height: 3rem;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  border-radius: 0;
+  background-color: transparent;
+  color: inherit;
+  font-size: 1.125rem;
+  line-height: 1.3;
+  appearance: none;
+  &::placeholder {
+    color: var(--color-umber);
+    opacity: 1;
+  }
 }

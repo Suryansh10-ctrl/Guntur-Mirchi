@@ -1,0 +1,11 @@
+{
+  "about": "Mistakes in the rate sheet that the site reads differently. The sheet itself is never changed. Each corrected page says so.",
+  "dates": [
+    {
+      "tabs": ["prices", "arrivals"],
+      "written": "1/5/2020",
+      "readAs": "2021-01-05",
+      "why": "The row sits between 4 Jan and 8 Jan 2021, and the fatki tab has the same day as 1/5/2021."
+    }
+  ]
+}
